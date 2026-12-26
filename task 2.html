@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Megthiran Intern Companion App</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            max-width: 520px;
+            margin: 25px auto;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px #00000012;
+        }
+
+        h2 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            margin: 9px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .secondary {
+            background: #475569;
+        }
+
+        .secondary:hover {
+            background: #334155;
+        }
+
+        .link {
+            color: #2563eb;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .dashboard {
+            max-width: 850px;
+        }
+
+        .dashboard-box {
+            background: #eff6ff;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid #2563eb;
+        }
+
+        .dashboard-box h3 {
+            margin-bottom: 8px;
+            color: #1e40af;
+        }
+
+        .message {
+            margin-top: 12px;
+            font-weight: bold;
+            color: #dc2626;
+        }
+
+        .success {
+            color: #15803d;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+
+        @media(max-width:600px) {
+            .container {
+                margin: 10px auto;
+                padding: 12px;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Megthiran Intern Companion App</h1>
+            <p>Welcome to Your Internship Management Platform</p>
+        </header>
+
+        <!-- ONBOARDING -->
+
+        <section id="welcome" class="card">
+            <h2>Welcome!</h2>
+            <p>
+                Manage your internship activities with the
+                Megthiran Intern Companion App.
+            </p>
+            <p>
+                Access your dashboard, manage your profile
+                and connect with your internship team.
+            </p>
+
+            <button onclick="showSection('register')">
+                Get Started
+            </button>
+
+            <button class="secondary" onclick="showSection('login')">
+                Already Have an Account? Login
+            </button>
+        </section>
+
+        <!-- REGISTRATION -->
+
+        <section id="register" class="card hidden">
+            <h2>Create Your Account</h2>
+
+            <form id="registerForm">
+
+                <input type="text" id="regName" placeholder="Enter Full Name" required>
+
+                <input type="email" id="regEmail" placeholder="Enter Email Address" required>
+
+                <input type="password" id="regPassword" placeholder="Create Password" minlength="6" required>
+
+                <select id="regRole" required>
+                    <option value="">Select Your Role</option>
+                    <option value="Intern">Intern</option>
+                    <option value="Mentor">Mentor</option>
+                    <option value="Admin">Admin</option>
+                </select>
+
+                <button type="submit">Register</button>
+
+            </form>
+
+            <p>Already registered?
+                <span class="link" onclick="showSection('login')">Login Here</span>
+            </p>
+
+            <div id="registerMessage" class="message"></div>
+        </section>
+
+        <!-- LOGIN -->
+
+        <section id="login" class="card hidden">
+            <h2>Login to Your Account</h2>
+
+            <form id="loginForm">
+
+                <input type="email" id="loginEmail" placeholder="Enter Email Address" required>
+
+                <input type="password" id="loginPassword" placeholder="Enter Password" required>
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <p>Don't have an account?
+                <span class="link" onclick="showSection('register')">Sign Up</span>
+            </p>
+
+            <div id="loginMessage" class="message"></div>
+        </section>
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="card dashboard hidden">
+
+            <h2 id="dashboardTitle">Dashboard</h2>
+
+            <p id="userWelcome"></p>
+
+            <div id="roleContent"></div>
+
+            <button class="secondary" onclick="logout()">
+                Logout
+            </button>
+
+        </section>
+
+        <footer>
+            <p>© 2026 Megthiran Intern Companion App</p>
+        </footer>
+
+    </div>
+
+    <script>
+
+        // SHOW DIFFERENT SCREENS
+
+        function showSection(sectionId) {
+
+            const sections = [
+                "welcome",
+                "register",
+                "login",
+                "dashboard"
+            ];
+
+            sections.forEach(id => {
+                document.getElementById(id)
+                    .classList.add("hidden");
+            });
+
+            document.getElementById(sectionId)
+                .classList.remove("hidden");
+
+        }
+
+        // GET REGISTERED USERS
+
+        function getUsers() {
+            return JSON.parse(
+                localStorage.getItem("megthiranUsers") || "[]"
+            );
+        }
+
+        // REGISTRATION
+
+        document.getElementById("registerForm")
+            .addEventListener("submit", function (e) {
+
+                e.preventDefault();
+
+                const name = document.getElementById("regName")
+                    .value.trim();
+
+                const email = document.getElementById("regEmail")
+                    .value.trim().toLowerCase();
+
+                const password = document.getElementById("regPassword")
+                    .value;
+
+                const role = document.getElementById("regRole")
+                    .value;
+
+                const message = document.getElementById("registerMessage");
+
+                let users = getUsers();
+
+                if (users.some(user => user.email === email)) {
+                    message.textContent = "Email already registered!";
+                    message.className = "message";
+                    return;
+                }
+
+                const newUser = {
+                    name: name,
+                    email: email,
+                    password: password,
+                    role: role
+                };
+
+                users.push(newUser);
+
+                localStorage.setItem(
+                    "megthiranUsers",
+                    JSON.stringify(users)
+                );
+
+                message.textContent =
+                    "Registration successful! Please login.";
+
+                message.className = "message success";
+
+                document.getElementById("registerForm").reset();
+
+            });
+
+        // LOGIN
+
+        document.getElementById("loginForm")
+            .addEventListener("submit", function (e) {
+
+                e.preventDefault();
+
+                const email = document.getElementById("loginEmail")
+                    .value.trim().toLowerCase();
+
+                const password = document.getElementById("loginPassword")
+                    .value;
+
+                const message = document.getElementById("loginMessage");
+
+                const users = getUsers();
+
+                const user = users.find(u =>
+                    u.email === email && u.password === password
+                );
+
+                if (!user) {
+                    message.textContent =
+                        "Invalid email or password!";
+                    message.className = "message";
+                    return;
+                }
+
+                // SAVE CURRENT USER
+
+                sessionStorage.setItem(
+                    "megthiranCurrentUser",
+                    JSON.stringify({
+                        name: user.name,
+                        email: user.email,
+                        role: user.role
+                    })
+                );
+
+                document.getElementById("loginForm").reset();
+
+                loadDashboard(user);
+
+            });
+
+        // ROLE-BASED DASHBOARD
+
+        function loadDashboard(user) {
+
+            document.getElementById("dashboardTitle")
+                .textContent = user.role + " Dashboard";
+
+            document.getElementById("userWelcome")
+                .textContent = "Welcome, " + user.name + "!";
+
+            const content = document.getElementById("roleContent");
+
+            if (user.role === "Intern") {
+
+                content.innerHTML = `
+            <div class="dashboard-box">
+                <h3>Intern Dashboard</h3>
+                <p>View your internship activities.</p>
+                <p>Track your assigned tasks.</p>
+                <p>Monitor your internship progress.</p>
+                <p>Access learning resources.</p>
+            </div>
+        `;
+
+            }
+
+            else if (user.role === "Mentor") {
+
+                content.innerHTML = `
+            <div class="dashboard-box">
+                <h3>Mentor Dashboard</h3>
+                <p>View intern information.</p>
+                <p>Monitor intern progress.</p>
+                <p>Provide guidance and feedback.</p>
+                <p>Review assigned tasks.</p>
+            </div>
+        `;
+
+            }
+
+            else if (user.role === "Admin") {
+
+                content.innerHTML = `
+            <div class="dashboard-box">
+                <h3>Admin Dashboard</h3>
+                <p>Manage user accounts.</p>
+                <p>Monitor internship activities.</p>
+                <p>Manage intern and mentor roles.</p>
+                <p>View overall platform information.</p>
+            </div>
+        `;
+
+            }
+
+            showSection("dashboard");
+
+        }
+
+        // LOGOUT
+
+        function logout() {
+
+            sessionStorage.removeItem("megthiranCurrentUser");
+
+            document.getElementById("loginMessage").textContent =
+                "You have successfully logged out.";
+
+            document.getElementById("loginMessage")
+                .className = "message success";
+
+            showSection("login");
+
+        }
+
+        // RESTORE SESSION
+
+        window.addEventListener("load", function () {
+
+            const savedUser = sessionStorage.getItem(
+                "megthiranCurrentUser"
+            );
+
+            if (savedUser) {
+                loadDashboard(JSON.parse(savedUser));
+            } else {
+                showSection("welcome");
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
